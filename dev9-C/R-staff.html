@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dev9 - R‑Staff</title>
+<link rel="icon" type="image/png" href="favicon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+body { margin:0; font-family:'Orbitron',sans-serif; background:#000; color:white; }
+.page-container { margin:80px auto; max-width:800px; padding:20px; }
+.card { background:#111; border:2px solid red; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 0 15px red; }
+.card h2,h3 { color:red; margin-bottom:12px; }
+.input-group { display:flex; align-items:center; background:#111; border-radius:6px; margin:8px 0; padding:8px 10px; }
+.input-group i { color:red; margin-right:8px; }
+.input-group input, textarea { flex:1; border:none; background:transparent; color:#0f0; font-size:0.9rem; outline:none; }
+button { margin-top:12px; padding:10px; background:red; border:none; border-radius:6px; cursor:pointer; font-weight:bold; color:white; width:100%; }
+.status { display:inline-block; padding:8px 12px; border-radius:6px; font-weight:bold; margin-top:10px; }
+.status.ACCEPTED { background:green; }
+.status.REJECTED { background:red; }
+.status.CLOSED { background:gray; }
+/* Scroll effect */
+.banner, .main-nav { transition: all 0.3s ease; }
+.banner.hide { height:0; opacity:0; pointer-events:none; }
+.main-nav.up { top:60px !important; }    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background-color: #111;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* 🔹 Nav1 */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background-color: #000;
+      border-bottom: 1px solid red;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+
+    .site-info {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: red;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .top-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .top-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+
+    .top-nav a:hover {
+      color: orange;
+      text-shadow: 0 0 5px red;
+    }
+
+    /* 🔹 Banner */
+    .banner {
+      position: fixed;
+      top: 60px;
+      width: 100%;
+      height: 5cm;
+      z-index: 900;
+      overflow: hidden;
+      background-color: #111;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 🔹 Nav2 */
+    .main-nav {
+      position: fixed;
+      top: calc(60px + 5cm);
+      left: 0;
+      right: 0;
+      background-color: #222;
+      border-bottom: 1px solid red;
+      padding: 15px 20px;
+      z-index: 1000;
+    }
+
+    .main-nav nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      background-color: red;
+      box-shadow: 0 0 10px orange;
+    }
+
+    /* 🔽 Dropdown */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 45px;
+      left: 0;
+      background-color: #111;
+      border-radius: 5px;
+      box-shadow: 0 0 10px red;
+      z-index: 2000;
+      min-width: 180px;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: red;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .main-nav nav {
+        justify-content: flex-start;
+      }
+    }
+
+.page-container {
+  margin-top: 330px !important;
+}
+.page-container { margin:80px auto; max-width:800px; padding:20px; }
+.page-container { 
+  margin:330px auto; 
+  max-width:800px; 
+  padding:20px; 
+}
+
+
+/* باش يوقع transition مزيان */
+.banner, .main-nav {
+  transition: all 0.3s ease;
+}
+
+/* منين كيكون scroll – banner كيتخبا */
+.banner.hide {
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* nav2 كيطّلع لفوق مباشرة */
+.main-nav.up {
+  top: 60px !important; /* تحت nav1 مباشرة */
+}
+.page-container {
+  margin-top: 330px !important;
+}
+.page-container { margin:80px auto; max-width:800px; padding:20px; }
+.page-container { 
+  margin:330px auto; 
+  max-width:800px; 
+  padding:20px; 
+}
+/* باش يوقع transition مزيان */
+.banner, .main-nav {
+  transition: all 0.3s ease;
+}
+
+/* منين كيكون scroll – banner كيتخبا */
+.banner.hide {
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* nav2 كيطّلع لفوق مباشرة */
+.main-nav.up {
+  top: 60px !important; /* تحت nav1 مباشرة */
+}
+
+</style>
+</head>
+<body>
+
+<!-- 🔹 Nav1 -->
+<nav class="top-nav">    
+  <div class="site-info"><span><i class="fas fa-fire"></i> Dev9</span></div>
+  <ul>
+    <li><a href="login.html"><i class="fas fa-user-shield"></i> Admin-Area</a></li>
+    <li><a href="Aide.html"><i class="fas fa-circle-question"></i> Aide</a></li>
+    <li><a href="contacter.html"><i class="fas fa-envelope"></i> Contacter</a></li>
+    <li><a href="Rejoindre.html"><i class="fas fa-users"></i> Rejoindre-nous</a></li>
+  </ul>
+</nav>
+
+<!-- 🔹 Banner -->
+<section class="banner">
+  <img src="BCO.a2eb47a1-7deb-40d0-98eb-f3ae369a9b22.png" alt="Dev9 Banner">
+</section>
+
+<!-- 🔹 Nav2 -->
+<header class="main-nav">
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i> HOME</a></li>
+      <li class="dropdown">
+        <a href="#" class="nav-item"><i class="fas fa-tools"></i> SERVICES <i class="fas fa-caret-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="script.html"><i class="fas fa-code"></i> Script</a></li>
+          <li><a href="mods.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+          <li><a href="maps.html"><i class="fas fa-map-location-dot"></i> Map</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="R-staff.html" class="nav-item"><i class="fa-solid fa-user"></i> Request</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 🔹 Page Content -->
+<div class="page-container">
+  <div class="card" id="formCard">
+    <h2><i class="fa-solid fa-user-tie"></i> Staff Request</h2>
+    <form id="staffForm">
+      <div class="input-group"><i class="fa-solid fa-user"></i><input type="text" id="name" placeholder="Name" required></div>
+      <div class="input-group"><i class="fa-solid fa-calendar"></i><input type="number" id="age" placeholder="Age" required></div>
+      <div class="input-group"><i class="fa-brands fa-discord"></i><input type="text" id="discord" placeholder="User Discord" required></div>
+      <div class="input-group"><i class="fa-solid fa-comment"></i><textarea id="reason" placeholder="Why do you want to join our team?" rows="4" required></textarea></div>
+      <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
+    </form>
+  </div>
+  <div id="statusContainer"></div>
+</div>
+
+<script>
+  const form = document.getElementById("staffForm");
+  const formCard = document.getElementById("formCard");
+  const statusContainer = document.getElementById("statusContainer");
+
+  // نخزن Discord ديال العضو اللي دفع الطلب
+  let currentDiscord = null;
+
+  // إرسال الطلب
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const discord = document.getElementById("discord").value;
+    const reason = document.getElementById("reason").value;
+
+    currentDiscord = discord;
+    localStorage.setItem("currentDiscord", discord);
+
+    await fetch("https://6918b63221a963594870facb.mockapi.io/requests", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ name, age, discord, reason, status:"PENDING" })
+    });
+
+    formCard.style.display = "none";
+    statusContainer.innerHTML = `<div class="card"><h3>Request Submitted</h3><p>Status: <span class="status PENDING">PENDING</span></p></div>`;
+    checkMyRequest(discord);
+  });
+
+  // تحقق من حالة الطلب
+  async function checkMyRequest(discord){
+    const res = await fetch("https://6918b63221a963594870facb.mockapi.io/requests");
+    const data = await res.json();
+    const myReq = data.find(r => r.discord === discord);
+
+    if(myReq){
+      statusContainer.innerHTML = `
+        <div class="card">
+          <h3>Staff Request Status</h3>
+          <p>Name: ${myReq.name}</p>
+          <p>Discord: ${myReq.discord}</p>
+          <p>Reason: ${myReq.reason}</p>
+          <span class="status ${myReq.status}">${myReq.status}</span>
+        </div>
+      `;
+
+      if(myReq.status === "PENDING" || myReq.status === "ACCEPTED"){
+        formCard.style.display = "none"; // الفورم يبقى مخفي
+      }
+      if(myReq.status === "REJECTED" || myReq.status === "CLOSED"){
+        formCard.style.display = "block"; // الفورم يرجع يبان باش يعاود يدفع
+        localStorage.removeItem("currentDiscord");
+      }
+    }
+  }
+
+  // Auto‑Refresh كل 10 ثواني
+  setInterval(() => {
+    const savedDiscord = localStorage.getItem("currentDiscord");
+    if(savedDiscord) checkMyRequest(savedDiscord);
+  }, 10000);
+
+  // Scroll effect
+  window.addEventListener("scroll", () => {
+    const banner = document.getElementById("banner");
+    const nav2 = document.getElementById("nav2");
+    if(window.scrollY > 50){
+      banner.style.display = "none";
+      nav2.style.top = "0";
+    } else {
+      banner.style.display = "block";
+      nav2.style.top = "50px";
+    }
+  });
+
+  // تحقق من حالة النظام (ON/OFF)
+  window.addEventListener("DOMContentLoaded", () => {
+    const staffStatus = localStorage.getItem("staffStatus") || "ON";
+    if(staffStatus === "OFF"){
+      document.getElementById("formCard").style.display = "none";
+      document.getElementById("statusContainer").innerHTML = `
+        <div class="card">
+          <h3><i class="fa-solid fa-power-off"></i> Request Staff OFF</h3>
+          <p style="color:red;">The staff request system is currently disabled by Admin.</p>
+        </div>
+      `;
+    } else {
+      const savedDiscord = localStorage.getItem("currentDiscord");
+      if(savedDiscord) checkMyRequest(savedDiscord);
+    }
+  });
+  async function checkMyRequest(discord){
+  const res = await fetch("https://6918b63221a963594870facb.mockapi.io/requests");
+  const data = await res.json();
+  const myReq = data.find(r => r.discord === discord);
+
+  if(myReq){
+    statusContainer.innerHTML = `
+      <div class="card">
+        <h3>Staff Request Status</h3>
+        <p>Name: ${myReq.name}</p>
+        <p>Discord: ${myReq.discord}</p>
+        <p>Reason: ${myReq.reason}</p>
+        <span class="status ${myReq.status}">${myReq.status}</span>
+      </div>
+    `;
+
+    // الحالات اللي ممنوع يعاود فيها
+    if(myReq.status === "PENDING" || myReq.status === "ACCEPTED" || myReq.status === "REJECTED"){
+      formCard.style.display = "none"; // الفورم يبقى مخفي نهائياً
+    }
+
+    // الحالة الوحيدة اللي ممكن يعاود فيها (اختياري)
+    if(myReq.status === "CLOSED"){
+      formCard.style.display = "block"; // الفورم يرجع يبان باش يعاود يدفع
+    }
+  }
+}
+
+</script>
+<script>
+window.addEventListener("scroll", () => {
+  const banner = document.querySelector(".banner");
+  const nav2 = document.querySelector(".main-nav");
+
+  if (window.scrollY > 50) {  
+    banner.classList.add("hide");
+    nav2.classList.add("up");
+  } else {
+    banner.classList.remove("hide");
+    nav2.classList.remove("up");
+  }
+});
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/contact", "destination": "/contacter.html" },
+    { "source": "/about", "destination": "/maps.html" },
+    { "source": "/skills", "destination": "/mods.html" },
+    { "source": "/script", "destination": "/script.html" },    
+    { "source": "/Aide", "destination": "/Aide.html" },
+    { "source": "/about", "destination": "/about" }, 
+    { "source": "/R-staff", "destination": "/R-staff.html" },                                    
+    { "source": "/home", "destination": "/index.html" }
+         ]
+}
+

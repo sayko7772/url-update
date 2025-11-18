@@ -1,0 +1,290 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev9 Mods</title>
+   <link rel="icon" type="image/png" href="favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background-color: #111;
+      color: white;
+    }
+
+    /* 🔹 Banner */
+    .banner {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 🔹 Nav2 */
+    .main-nav {
+      width: 100%;
+      background-color: #222;
+      border-bottom: 2px solid red;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+
+    .nav-item:hover {
+      background-color: red;
+      box-shadow: 0 0 10px orange;
+    }
+
+    /* 🔽 Dropdown */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 45px;
+      left: 0;
+      background-color: #111;
+      border-radius: 5px;
+      box-shadow: 0 0 10px red;
+      z-index: 2000;
+      min-width: 180px;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: red;
+      color: white;
+    }
+
+    /* 🔹 Containers */
+    .page-content {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .container-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .module-card {
+      background-color: #222;
+      border: 1px solid red;
+      border-radius: 12px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 0 10px red;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 0 20px orange;
+    }
+
+    .module-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .module-card h3 {
+      color: orange;
+      margin-bottom: 8px;
+    }
+
+    .module-card p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* 🔹 Animated Titles */
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSlideUp 1s ease forwards;
+    }
+
+    h2 { color: red; }
+    h3 { color: orange; animation-delay: 0.5s; }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;   /* 🔹 direct ta7t SERVICES */
+  left: 0;
+  background-color: #111;
+  border-radius: 5px;
+  box-shadow: 0 0 10px red;
+  z-index: 2000;
+  min-width: 180px;
+  margin-top: 2px;
+}
+
+.dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: white;
+  text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+  background-color: red;
+  color: white;
+}
+
+.dropdown.active .dropdown-menu {
+  display: block;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Banner -->
+  <section class="banner">
+    <img src="BCO.a2eb47a1-7deb-40d0-98eb-f3ae369a9b22.png" alt="Dev9 Banner">
+  </section>
+
+  <!-- 🔹 Nav2 -->
+  <header class="main-nav">
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i> HOME</a></li>
+      <li class="dropdown">
+        <a href="#" class="nav-item" onclick="toggleDropdown(event)">
+          <i class="fas fa-tools"></i> SERVICES <i class="fas fa-caret-down"></i>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="script.html"><i class="fas fa-code"></i> Script</a></li>
+          <li><a href="mods.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+          <li><a href="maps.html"><i class="fas fa-map-location-dot"></i> Map</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+      <li><a href="R-staff.html" class="nav-item"><i class="fa-solid fa-user"></i> Request</a></li>
+    </ul>
+  </nav>
+</header>
+  <!-- 🔹 Content -->
+  <main class="page-content">
+    <h2>Mods Dev9</h2>
+    <div class="container-list" id="containerList"></div>
+  </main>
+
+  <script>
+    window.onload = async () => {
+      try {
+        const res = await fetch('https://691653bba7a34288a27d0dee.mockapi.io/modules');
+        const data = await res.json();
+        const list = document.getElementById("containerList");
+
+        const mods = data.filter(m => m.type === "Mod");
+
+        if (mods.length === 0) {
+          list.innerHTML = "<p>Aucun mod trouvé.</p>";
+        } else {
+          mods.forEach(mod => {
+            const div = document.createElement("div");
+            div.className = "module-card";
+            div.innerHTML = `
+              <img src="${mod.img}" alt="${mod.name}">
+              <h3>${mod.name}</h3>
+              <p>${mod.desc}</p>
+            `;
+            list.appendChild(div);
+          });
+        }
+      } catch (err) {
+        document.getElementById("containerList").innerHTML = "<p>Erreur de chargement des mods.</p>";
+        console.error("Erreur:", err);
+      }
+    };
+  </script>
+  <script>
+function toggleDropdown(e) {
+  e.preventDefault();
+  const parent = e.target.closest(".dropdown");
+
+  // fermer autres menus
+  document.querySelectorAll(".dropdown").forEach(d => {
+    if (d !== parent) d.classList.remove("active");
+  });
+
+  // toggle celui cliqué
+  parent.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

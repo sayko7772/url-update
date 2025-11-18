@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev9 Rejoindre-nous</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- CSS externe -->
+  <style>body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background-color: #111;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Nav1 */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #000;
+  border-bottom: 1px solid red;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+}
+.site-info {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: red;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.top-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+.top-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
+}
+.top-nav a:hover {
+  color: orange;
+  text-shadow: 0 0 5px red;
+}
+
+/* Banner */
+.banner {
+  margin-top: 60px;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Nav2 */
+.main-nav {
+  position: sticky;
+  top: 60px;
+  background-color: #222;
+  border-bottom: 1px solid red;
+  padding: 15px 20px;
+  z-index: 999;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+.nav-item {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
+}
+.nav-item:hover {
+  background-color: red;
+  box-shadow: 0 0 10px orange;
+}
+.dropdown { position: relative; }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #111;
+  border-radius: 5px;
+  box-shadow: 0 0 10px red;
+  z-index: 2000;
+  min-width: 180px;
+}
+.dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: white;
+  text-decoration: none;
+}
+.dropdown-menu li a:hover { background-color: red; }
+.dropdown.active .dropdown-menu { display: block; }
+
+/* Content */
+.join-section {
+  margin-top: 40px;
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.join-section h2 {
+  text-align: center;
+  color: red;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px orange;
+}
+.join-section .intro {
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 40px;
+}
+.benefits {
+  margin-top: 40px;
+  background: #222;
+  border: 1px solid red;
+  border-radius: 12px;
+  padding: 20px;
+}
+.benefits h3 {
+  color: orange;
+  margin-bottom: 20px;
+}
+.benefits ul {
+  list-style: none;
+  padding: 0;
+}
+.benefits li {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+}
+.benefits i {
+  color: red;
+}
+
+/* Discord */
+.discord {
+  margin-top: 40px;
+  text-align: center;
+  background: #222;
+  border: 1px solid red;
+  border-radius: 12px;
+  padding: 30px;
+}
+.discord h3 {
+  color: orange;
+  margin-bottom: 15px;
+}
+.discord p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+.discord-btn {
+  display: inline-block;
+  background: #5865F2; /* Discord color */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.discord-btn i {
+  margin-right: 8px;
+}
+.discord-btn:hover {
+  background: #404EED;
+  box-shadow: 0 0 10px #5865F2;
+}
+
+/* Footer */
+.footer {
+  margin-top: 60px;
+  background: #000;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid red;
+}
+.footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+  <!-- 🔹 Nav1 -->
+  <nav class="top-nav">    
+    <div class="site-info">
+      <span><i class="fas fa-fire"></i> Dev9</span>
+    </div>
+    <ul>
+      <li><a href="login.html"><i class="fas fa-user-shield"></i> Admin-Area</a></li>
+      <li><a href="Aide.html"><i class="fas fa-circle-question"></i> Aide</a></li>
+      <li><a href="contacter.html"><i class="fas fa-envelope"></i> Contacter</a></li>
+      <li><a href="Rejoindre.html"><i class="fas fa-users"></i> Rejoindre-nous</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 Banner -->
+  <section class="banner">
+    <img src="BCO.a2eb47a1-7deb-40d0-98eb-f3ae369a9b22.png" alt="Dev9 Banner">
+  </section>
+
+  <!-- 🔹 Nav2 -->
+  <header class="main-nav">
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i> HOME</a></li>
+        <li class="dropdown">
+          <a href="#" class="nav-item" onclick="toggleDropdown(event)">
+            <i class="fas fa-tools"></i> SERVICES <i class="fas fa-caret-down"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="script.html"><i class="fas fa-code"></i> Script</a></li>
+            <li><a href="mods.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+            <li><a href="maps.html"><i class="fas fa-map-location-dot"></i> Map</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+       <li><a href="R-staff.html" class="nav-item"><i class="fa-solid fa-user"></i> Request</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🔹 Content -->
+  <section class="join-section">
+    <h2>🤝 Rejoignez la Communauté Dev9</h2>
+    <p class="intro">Rejoindre Dev9 c’est profiter d’une communauté active, créative et passionnée par les scripts, mods et maps.</p>
+
+    <div class="benefits">
+      <h3>🌟 Les Points Positifs</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Publiez vos créations facilement</li>
+        <li><i class="fas fa-check-circle"></i> Accédez à des ressources exclusives</li>
+        <li><i class="fas fa-check-circle"></i> Participez aux discussions et événements</li>
+        <li><i class="fas fa-check-circle"></i> Rejoignez une communauté active et créative</li>
+      </ul>
+    </div>
+
+    <div class="discord">
+      <h3>💬 Rejoignez-nous sur Discord</h3>
+      <p>Notre serveur Discord est l’endroit idéal pour échanger, partager et collaborer.</p>
+      <a href="https://discord.gg/eunKfXMe" target="_blank" class="discord-btn">
+        <i class="fab fa-discord"></i> Rejoindre le Discord
+      </a>
+    </div>
+  </section>
+
+  <!-- 🔹 Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Dev9. Tous droits réservés.</p>
+  </footer>
+
+  <!-- JS externe -->
+  <script >// Toggle dropdown au clic
+function toggleDropdown(e) {
+  e.preventDefault();
+  const parent = e.target.closest(".dropdown");
+
+  // fermer autres menus
+  document.querySelectorAll(".dropdown").forEach(d => {
+    if (d !== parent) d.classList.remove("active");
+  });
+
+  // toggle celui cliqué
+  parent.classList.toggle("active");
+}
+
+// Fermer menu si tclicki barra
+document.addEventListener("click", function(e) {
+  const isDropdown = e.target.closest(".dropdown");
+  if (!isDropdown) {
+    document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("active"));
+  }
+});
+
+// Scroll logic: ikhfi banner mlli tfot limit
+window.addEventListener("scroll", function() {
+  const banner = document.querySelector(".banner");
+  const content = document.querySelector(".join-section");
+
+  if (window.scrollY > 200) { // 🔹 limit scroll
+    banner.classList.add("hidden");
+    content.classList.add("shift-up");
+  } else {
+    banner.classList.remove("hidden");
+    content.classList.remove("shift-up");
+  }
+});
+</script>
+</body>
+</html>

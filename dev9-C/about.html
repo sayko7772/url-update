@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev9 About</title>
+   <link rel="icon" type="image/png" href="favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background-color: #111;
+      color: white;
+    }
+
+    /* 🔹 Banner */
+    .banner {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 🔹 Nav2 */
+    .main-nav {
+      width: 100%;
+      background-color: #222;
+      border-bottom: 2px solid red;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+
+    .nav-item:hover {
+      background-color: red;
+      box-shadow: 0 0 10px orange;
+    }
+
+    /* 🔽 Dropdown */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 45px;
+      left: 0;
+      background-color: #111;
+      border-radius: 5px;
+      box-shadow: 0 0 10px red;
+      z-index: 2000;
+      min-width: 180px;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu li a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: red;
+      color: white;
+    }
+
+    /* 🔹 About Content */
+    .about-section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      color: red;
+      margin-bottom: 20px;
+      font-size: 2.2rem;
+      animation: fadeSlideUp 1s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .about-section p {
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      animation: fadeSlideUp 1.5s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .about-image {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px red;
+      animation: fadeSlideUp 2s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+
+
+
+
+
+
+
+    /*ss*/
+    .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 45px;
+  left: 0;
+  background-color: #111;
+  border-radius: 5px;
+  box-shadow: 0 0 10px red;
+  z-index: 2000;
+  min-width: 180px;
+}
+
+.dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: white;
+  text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+  background-color: red;
+  color: white;
+}
+
+/* état actif */
+.dropdown.active .dropdown-menu {
+  display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.about-cards {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #181818;
+  padding: 25px;
+  width: 280px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 15px red;
+  transition: 0.3s;
+  animation: fadeSlideUp 2.3s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card:hover {
+  background-color: #222;
+  box-shadow: 0 0 25px orange;
+  transform: translateY(-5px);
+}
+
+.card i {
+  font-size: 40px;
+  color: red;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #bbb;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.about-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-section h2 {
+  color: red;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: fadeSlideUp 1s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.about-section p {
+  color: #ccc;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 1.3s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* 🔹 Image moderne */
+.modern-image {
+  position: relative;
+  margin: auto;
+  max-width: 900px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 25px red;
+  animation: fadeSlideUp 1.6s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.modern-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.modern-image:hover img {
+  transform: scale(1.05);
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  width: 100%;
+  padding: 20px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.5s;
+}
+
+.modern-image:hover .image-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🔹 Cards modernes */
+.about-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.card {
+  background-color: #181818;
+  padding: 25px;
+  width: 300px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px red;
+  transition: 0.3s;
+  animation: fadeSlideUp 2s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card:hover {
+  background-color: #222;
+  box-shadow: 0 0 30px orange;
+  transform: translateY(-10px);
+}
+
+.card i {
+  font-size: 45px;
+  color: red;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.card p {
+  color: #bbb;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* 🔹 Animation */
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* 🔹 Cards déjà existantes (pas besoin changer) */
+
+.about-containers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.container {
+  background-color: #1a1a1a;
+  padding: 25px;
+  width: 260px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px red;
+  transition: 0.3s;
+  animation: fadeSlideUp 2s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.container:hover {
+  background-color: #222;
+  box-shadow: 0 0 30px orange;
+  transform: translateY(-10px);
+}
+
+.container i {
+  font-size: 40px;
+  color: red;
+  margin-bottom: 15px;
+}
+
+.container h3 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.container p {
+  color: #bbb;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* 🔹 Animation déjà existante */
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Banner -->
+  <section class="banner">
+    <img src="BCO.a2eb47a1-7deb-40d0-98eb-f3ae369a9b22.png" alt="Dev9 Banner">
+  </section>
+
+
+
+
+  <header class="main-nav">
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i> HOME</a></li>
+      <li class="dropdown">
+        <a href="#" class="nav-item" onclick="toggleDropdown(event)">
+          <i class="fas fa-tools"></i> SERVICES <i class="fas fa-caret-down"></i>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="script.html"><i class="fas fa-code"></i> Script</a></li>
+          <li><a href="mods.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+          <li><a href="maps.html"><i class="fas fa-map-location-dot"></i> Map</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+      <li><a href="R-staff.html" class="nav-item"><i class="fa-solid fa-user"></i> Request</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  
+
+
+
+
+
+
+<section class="about-section">
+  <h2>À propos de Dev9</h2>
+  <p>
+    Dev9 est une plateforme innovante spécialisée dans le développement web, le design et les scripts MTA/GTA.  
+    Nous créons des outils et interfaces modernes pour offrir la meilleure expérience possible à notre communauté.
+  </p>
+
+  <!-- 🔹 Image principale -->
+  <div class="about-image modern-image">
+    
+    <div class="image-overlay">
+      <h3>Design & Dev</h3>
+      <p>UI/UX, Web Development & MTA Scripts</p>
+    </div>
+  </div>
+
+  <!-- 🔹 Cards principaux -->
+  <div class="about-cards">
+    <div class="card">
+      <i class="fas fa-laptop-code"></i>
+      <h3>Web Dev</h3>
+      <p>Création de sites modernes, responsives et optimisés avec HTML, CSS, JS et frameworks modernes.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-paint-brush"></i>
+      <h3>Design</h3>
+      <p>UI/UX design pro pour interfaces attractives, animations smooth et expériences utilisateurs fluides.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-gamepad"></i>
+      <h3>MTA Dev</h3>
+      <p>Développement de scripts et mods pour serveurs MTA avec performance et fiabilité maximale.</p>
+    </div>
+  </div>
+
+  <!-- 🔹 Containers supplémentaires -->
+  <div class="about-containers">
+
+    <div class="container">
+      <i class="fas fa-project-diagram"></i>
+      <h3>Projets</h3>
+      <p>Nous travaillons sur plusieurs projets en simultané, allant du modding GTA à la création de plateformes web interactives.</p>
+    </div>
+
+    <div class="container">
+      <i class="fas fa-tools"></i>
+      <h3>Services</h3>
+      <p>Scripts personnalisés, mods, maps, UI design et optimisation des performances pour vos serveurs et sites web.</p>
+    </div>
+
+    <div class="container">
+      <i class="fas fa-brain"></i>
+      <h3>Skills</h3>
+      <p>HTML, CSS, JS, React, Node.js, Lua (MTA), Photoshop, Figma, animations CSS et optimisation UX/UI.</p>
+    </div>
+
+    <div class="container">
+      <i class="fas fa-users"></i>
+      <h3>Community</h3>
+      <p>Nous construisons une communauté passionnée et collaborative où chaque membre peut partager et apprendre.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+</body>
+<script>
+function toggleDropdown(e) {
+  e.preventDefault();
+  const parent = e.target.closest(".dropdown");
+  
+  // fermer autres dropdowns
+  document.querySelectorAll(".dropdown").forEach(d => {
+    if (d !== parent) d.classList.remove("active");
+  });
+  
+  // toggle celui cliqué
+  parent.classList.toggle("active");
+}
+</script>
+
+</html>
